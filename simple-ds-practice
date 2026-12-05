@@ -1,0 +1,97 @@
+
+# Basic Operations Using Lists, Dictionaries and Sets
+
+
+# 1. Word Frequency Counter using Dictionary
+
+sentence = "python is easy and python is powerful"
+words = sentence.split()
+
+frequency = {}
+
+for word in words:
+    if word in frequency:
+        frequency[word] += 1
+    else:
+        frequency[word] = 1
+
+print("1. WORD FREQUENCY COUNTER")
+for word in frequency:
+    print(word, ":", frequency[word])
+
+# Output:
+# python : 2
+# is : 2
+# easy : 1
+# and : 1
+# powerful : 1
+
+
+# 2. Remove Duplicates using Set
+
+numbers = [10, 20, 30, 20, 40, 10, 50]
+
+unique_numbers = list(set(numbers))
+
+print("\n2. DUPLICATE REMOVER")
+print("Original List:", numbers)
+print("Unique List:", sorted(unique_numbers))
+
+# Output:
+# Original List: [10, 20, 30, 20, 40, 10, 50]
+# Unique List: [10, 20, 30, 40, 50]
+
+
+# 3. Find Common Elements using Sets
+
+list1 = [10, 20, 30, 40, 50]
+list2 = [30, 40, 50, 60, 70]
+
+set1 = set(list1)
+set2 = set(list2)
+
+common = set1.intersection(set2)
+
+print("\n3. COMMON ELEMENTS")
+print("List 1:", list1)
+print("List 2:", list2)
+print("Common Elements:", sorted(common))
+
+# Output:
+# List 1: [10, 20, 30, 40, 50]
+# List 2: [30, 40, 50, 60, 70]
+# Common Elements: [30, 40, 50]
+
+
+# 4. Student Marks Management using Dictionary and List
+
+students = {
+    "Arun": 85,
+    "Bala": 90,
+    "Charan": 78,
+    "David": 95
+}
+
+marks = list(students.values())
+
+total = sum(marks)
+average = total / len(marks)
+
+topper = max(students, key=students.get)
+
+print("\n4. STUDENT MARKS MANAGEMENT")
+for name in students:
+    print(name, ":", students[name])
+
+print("Average Marks:", average)
+print("Topper:", topper)
+print("Highest Marks:", students[topper])
+
+# Output:
+# Arun : 85
+# Bala : 90
+# Charan : 78
+# David : 95
+# Average Marks: 87.0
+# Topper: David
+# Highest Marks: 95
